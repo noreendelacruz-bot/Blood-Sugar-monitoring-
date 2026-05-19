@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SugarTrack Pro - Complete Enterprise Edition</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --success: #16a34a;
+            --warning: #eab308;
+            --danger: #dc2626;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #9ca3af;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --font-size-base: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        body {
+            background-color: #e5e7eb;
+            color: var(--dark);
+            font-size: var(--font-size-base);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Container Viewport representing a real phone app */
+        .phone-wrapper {
+            width: 100%;
+            max-width: 415px;
+            height: 94vh;
+            background: var(--light);
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            border: 9px solid #111111;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar Screen Notch Accent Layout */
+        .phone-header-accent {
+            background: #111111;
+            height: 24px;
+            width: 100%;
+            position: relative;
+            z-index: 1000;
+        }
+        .phone-notch {
+            width: 130px;
+            height: 16px;
+            background: #111111;
+            margin: 0 auto;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+
+        /* General App Scroll Area Content View */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 75px;
+        }
+
+        /* Global Dynamic Utility Classes */
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Top Sticky Toolbar Actions Layout */
+        .top-action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .logo-text { font-weight: 800; color: var(--primary); font-size: 1.15rem; }
+        .access-btn {
+            background: #f3f4f6;
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        /* Generic App Block Templates */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Banner Components */
+        .dashboard-status-banner {
+            text-align: center;
+            padding: 22px;
+            border-radius: 16px;
+            color: #ffffff;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+        .status-normal { background: linear-gradient(135deg, #16a34a, #22c55e); }
+        .status-low { background: linear-gradient(135deg, #ca8a04, #eab308); }
+        .status-high { background: linear-gradient(135deg, #dc2626, #ef4444); }
+        
+        .huge-val { font-size: 2.8rem; font-weight: 800; margin: 6px 0; }
+        .automated-tag {
+            background: rgba(255,255,255,0.25);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            display: inline-block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        /* Complete Form Inputs Fields Specifications */
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; }
+        .form-control {
+            width: 100%; padding: 11px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 0.95rem; background: var(--light);
+            color: var(--dark);
+        }
+        .form-control:focus { outline: none; border-color: var(--primary-light); }
+
+        /* Actions Elements styling */
+        .btn {
+            display: block; width: 100%; padding: 12px; border-radius: 8px;
+            font-size: 0.95rem; font-weight: bold; text-align: center;
+            border: none; cursor: pointer; margin-bottom: 8px;
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-danger { background: var(--danger); color: #ffffff; }
+        .btn-success { background: var(--success); color: #ffffff; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+
+        /* Persistent Navigation Control Hub Menu Grid */
+        .bottom-nav {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+            background: var(--card-bg); border-top: 1px solid var(--border);
+            display: flex; justify-content: space-around; align-items: center; z-index: 99;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            font-size: 10px; font-weight: bold; color: var(--gray); cursor: pointer; flex: 1; text-align: center;
+        }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 18px; margin-bottom: 1px; }
+
+        /* Log Records Lists Row Styling */
+        .history-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 0; border-bottom: 1px solid var(--border);
+        }
+        .history-item:last-child { border-bottom: none; }
+        .badge { padding: 3px 7px; border-radius: 5px; font-size: 10px; font-weight: bold; color: #ffffff; }
+
+        /* Custom In-App On-Time System Toast Notifications System */
+        #systemToast {
+            position: absolute; top: 40px; left: 16px; right: 16px;
+            background: #111111; color: #ffffff; padding: 12px; border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1001;
+            display: none; border-left: 5px solid var(--primary-light);
+        }
+        #systemToast.show { display: block; }
+
+        /* High Contrast System Override Engine Variables definitions */
+        .high-contrast-mode {
+            --primary: #ffff00;
+            --primary-light: #ffffaa;
+            --success: #00ff00;
+            --warning: #ffaa00;
+            --danger: #ff0000;
+            --dark: #ffffff;
+            --light: #000000;
+            --border: #ffffff;
+            --card-bg: #1a1a1a;
+        }
+        .high-contrast-mode .dashboard-status-banner { border: 2px solid #ffffff; }
+        .high-contrast-mode .btn { border: 2px solid #ffffff; }
+        .high-contrast-mode .access-btn { border: 1px solid #ffffff; background: #333333; color: white;}
+
+        /* Core UI App Layout Scaling adjustments helper */
+        .phone-wrapper { --base-multiplier: 1; }
+        .large-text-enabled { font-size: calc(var(--font-size-base) * 1.15) !important; }
+    </style>
+</head>
+<body>
+
+<div class="phone-wrapper" id="appFrame">
+    <!-- Physical Smartphone Representation Border Frame Notch -->
+    <div class="phone-header-accent"><div class="phone-notch"></div></div>
+
+    <!-- Core Automated Real-Time Scheduler Toast Trigger Layer -->
+    <div id="systemToast">
+        <strong id="toastTitle" style="color:var(--primary-light); font-size:12px; display:block; margin-bottom:2px;">⏰ NOTIFICATION REMINDER</strong>
+        <p id="toastMessage" style="font-size:12px;">Automated system trigger sequence alert profile loaded.</p>
+    </div>
+
+    <!-- Active Structural Interactive App Contents Wrapper -->
+    <div class="app-content" id="appBodyContainer">
+
+        <!-- Unified Top Context Bar Header -->
+        <div class="top-action-bar">
+            <span class="logo-text">🩺 SugarTrack Pro</span>
+            <div>
+                <button class="access-btn" onclick="toggleAppTextScale()">Aa+</button>
+                <button class="access-btn" onclick="toggleAppContrastMode()">🌓 Contrast</button>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 1: USER REGISTRATION & LOGIN SCREEN ==================== -->
+        <div id="screenAuth" class="screen active">
+            <div style="text-align: center; margin: 15px 0 25px 0;">
+                <h2 style="color: var(--primary); font-weight: 800;">Secure Identity Hub</h2>
+                <p style="color: var(--gray); font-size: 12px; margin-top: 4px;">Sign-up or authenticate to initialize background tracking loops</p>
+            </div>
+
+            <!-- Interactive Sub-Tab Toggles for Auth Layer -->
+            <div style="display: flex; margin-bottom: 15px; background: #e5e7eb; padding: 4px; border-radius: 8px;">
+                <button id="btnTabLogin" style="flex:1; padding:8px; border:none; background:white; font-weight:bold; border-radius:6px; cursor:pointer;" onclick="switchAuthSubMode('login')">Login</button>
+                <button id="btnTabRegister" style="flex:1; padding:8px; border:none; background:transparent; font-weight:bold; border-radius:6px; cursor:pointer;" onclick="switchAuthSubMode('register')">Register / Sign Up</button>
+            </div>
+
+            <!-- Login Context Form view -->
+            <div id="formLoginContainer">
+                <div class="card">
+                    <div class="form-group">
+                        <label>Registered Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" value="parent@sugartrack.com" placeholder="name@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password PIN Code</label>
+                        <input type="password" id="loginPassword" class="form-control" value="123456" placeholder="******">
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 10px;" onclick="executeAuthenticationAccess('login')">Authenticate & Enter App</button>
+                </div>
+            </div>
+
+            <!-- Registration Context Form view -->
+            <div id="formRegisterContainer" style="display: none;">
+                <div class="card">
+                    <div class="form-group">
+                        <label>Full Patient / Guardian Name</label>
+                        <input type="text" id="regName" class="form-control" placeholder="Juan Dela Cruz">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Email Allocation</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="user@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Secure Master Access Password</label>
+                        <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Primary Management Profile Model</label>
+                        <select id="regProfileType" class="form-control">
+                            <option value="type1">Parent / Guardian (Type 1 Autoimmune Child Care)</option>
+                            <option value="type2">Adult Self-Management (Type 2 Metabolic Core)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 10px;" onclick="executeAuthenticationAccess('register')">Complete Registration Framework</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 2: HEALTH METRICS DASHBOARD ==================== -->
+        <div id="screenDashboard" class="screen">
+            <!-- Dynamic Automated Clinical Telemetry Status Panel Banner -->
+            <div id="dashboardLiveTelemetryBanner" class="dashboard-status-banner status-normal">
+                <span class="automated-tag">🤖 Live Continuous Sync Status: Optimal</span>
+                <div id="lblDashboardConditionLabel" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Current Range Metric</div>
+                <div class="huge-val"><span id="txtDashboardGlucoseVal">100</span></div>
+                <div style="font-size: 11px; opacity: 0.9;">mg/dL • Real-Time Core Evaluator Active</div>
+            </div>
+
+            <!-- Dynamic Diagnostic Insight Log Notification Alert Box -->
+            <div class="card" id="cardDashboardRecommendationEngine" style="border-left: 5px solid var(--success);">
+                <h4 style="color: var(--primary);" id="lblDashboardRecommendationTitle">🧠 Automated System Insight</h4>
+                <p id="txtDashboardRecommendationDesc" style="font-size: 12.5px; margin-top: 4px; color: #4b5563;">
+                    Initialize standard background logs tracking framework loops to parse metabolic metrics.
+                </p>
+            </div>
+
+            <!-- Core Quick Logs Shortcuts Buttons -->
+            <div class="card">
+                <h4 style="margin-bottom: 10px;">⚡ Simulate Dynamic Automated Input Event</h4>
+                <div class="form-group">
+                    <input type="number" id="inputTelemetrySimulatorField" class="form-control" placeholder="Enter custom glucose value (e.g., 65, 120, 240)">
+                </div>
+                <button class="btn btn-primary" onclick="processGlobalGlucoseTelemetryEvent(document.getElementById('inputTelemetrySimulatorField').value, true)">
+                    Inject Values & Run Calculations Engine
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 3: HEALTH RECORD MONITORING ==================== -->
+        <div id="screenRecords" class="screen">
+            <h3>📋 Health Record Monitoring</h3>
+            <p style="color: var(--gray); font-size: 11px; margin-bottom: 12px;">
+                Comprehensive local validation log storage matrix. Records synchronized across parameters.
+            </p>
+
+            <!-- Expanded Comprehensive Diagnostic Data Intake Logger Form Component -->
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Log Comprehensive Medical Event</h4>
+                <div class="form-group">
+                    <label>Blood Glucose Level (mg/dL)</label>
+                    <input type="number" id="logFormGlucose" class="form-control" placeholder="e.g. 115">
+                </div>
+                <div class="form-group">
+                    <label>Carbohydrate Intake (Grams of Carbs)</label>
+                    <input type="number" id="logFormCarbs" class="form-control" placeholder="e.g. 45g">
+                </div>
+                <div class="form-group">
+                    <label>Medication / Insulin Bolus Dosage (Units/mg)</label>
+                    <input type="text" id="logFormMeds" class="form-control" placeholder="e.g. 4 Units Novorapid / 500mg Metformin">
+                </div>
+                <button class="btn btn-success" onclick="executeComprehensiveManualFormSubmission()">
+                    Commit Transaction To Log Records
+                </button>
+            </div>
+
+            <!-- Real-Time History Cache Viewer List -->
+            <div class="card">
+                <h4 style="margin-bottom: 10px;">Cached Telemetry History Sequence</h4>
+                <div id="containerTelemetryRecordsOutputArea">
+                    <!-- Dynamic Rows populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 4 & 5: APPOINTMENT SCHEDULING & REMINDERS ==================== -->
+        <div id="screenAppointments" class="screen">
+            <h3>📅 Appointment Planner & Reminders</h3>
+            <p style="color: var(--gray); font-size: 11px; margin-bottom: 12px;">
+                Tracks on-time specialist checkups, laboratory routines, and diabetic management sessions.
+            </p>
+
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Schedule On-Time Consultation Event</h4>
+                <div class="form-group">
+                    <label>Consultation Title / Clinic Target Location</label>
+                    <input type="text" id="inputAppointmentTitle" class="form-control" value="HbA1c Diagnostic Quarterly Checkup Lab">
+                </div>
+                <div class="form-group">
+                    <label>Target Execution Calendar Date</label>
+                    <input type="date" id="inputAppointmentDate" class="form-control">
+                </div>
+                <button class="btn btn-primary" onclick="executeSaveNewCalendarAppointment()">Commit Appointment Schedule</button>
+            </div>
+
+            <h4 style="margin: 15px 0 8px 0;">Upcoming On-Time Reminders Queue</h4>
+            <div id="containerAppointmentsListViewport">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 6: EMERGENCY CONTACT SOS FEATURES ==================== -->
+        <div id="screenEmergency" class="screen" style="text-align: center;">
+            <div class="card" style="background: #fee2e2; border: 1px solid #fca5a5;">
+                <h3 style="color: var(--danger);">🚨 Critical Response Matrix Active</h3>
+                <p style="font-size: 12px; color: #7f1d1d; margin-top: 4px;">
+                    This feature guarantees zero latency broadcast delivery loops to primary emergency entities.
+                </p>
+            </div>
+
+            <div class="card">
+                <p style="font-size: 13px; font-weight: bold; margin-bottom: 8px; color: var(--dark);">
+                    Configured Emergency Contact Helpline Number:
+                </p>
+                <div id="txtEmergencyDisplayPlaceholder" style="font-size: 1.5rem; font-weight: 800; color: var(--danger); margin-bottom: 18px;">
+                    +63 917 123 4567
+                </div>
+
+                <button class="btn btn-danger" style="padding: 22px 12px; font-size: 1.25rem; border-radius: 16px; box-shadow: 0 5px 15px rgba(220,38,38,0.35);" onclick="executeEmergencyOneTapSOSBroadcastOperation()">
+                    🚨 INITIALIZE ONE-TAP SOS
+                </button>
+            </div>
+
+            <div class="card" style="text-align: left; font-size: 11.5px; color: var(--gray);">
+                <strong>⚙️ Automated SOS Sequence Parameters Protocol:</strong>
+                <ul style="margin-left: 15px; margin-top: 5px;">
+                    <li>Instant integration of last computed blood sugar values into emergency text payload logs.</li>
+                    <li>Automatic continuous geolocation coordinate parsing packet drops.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==================== FEATURE 7: USER PROFILE & SETTINGS SYSTEM ==================== -->
+        <div id="screenProfile" class="screen">
+            <h3>⚙️ Profile & System Configurations</h3>
+            <p style="color: var(--gray); font-size: 11px; margin-bottom: 12px;">
+                Manage operational critical thresholds and system login status.
+            </p>
+
+            <div class="card">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">User Telemetry Metadata</h4>
+                <div class="form-group">
+                    <label>Account Name Identifier</label>
+                    <input type="text" id="profileFormName" class="form-control" value="Juan Dela Cruz Account">
+                </div>
+                <div class="form-group">
+                    <label>Target Profile Management Classification Mode</label>
+                    <select id="profileFormType" class="form-control" onchange="synchronizeProfileSettingsContextUpdates()">
+                        <option value="type1">Parent / Guardian (Type 1 Child Care Protocol)</option>
+                        <option value="type2">Adult Self-Management (Type 2 Metabolic Core Protocol)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Primary Emergency Contact Allocation Line</label>
+                    <input type="text" id="profileFormEmergencyContact" class="form-control" value="+639171234567">
+                </div>
+                <button class="btn btn-success" style="margin-top: 5px;" onclick="saveProfileMetadataModifications()">
+                    Save Profile Changes
+                </button>
+            </div>
+
+            <div class="card" style="border: 1px solid #fca5a5; background: #fff5f5;">
+                <h4>Sign Out Account Session</h4>
+                <p style="font-size: 11.5px; color: var(--gray); margin-bottom: 10px;">
+                    Terminating session safely flushes operational visibility matrices until authentication credentials validate.
+                </p>
+                <button class="btn btn-outline" style="border-color: var(--danger); color: var(--danger);" onclick="executeSystemSessionLogout()">
+                    Log Out From SugarTrack System
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Permanent Mobile Native Structural Navigation Panel Layout Hub -->
+    <div class="bottom-nav" id="appSystemNavigationMenuStrip" style="display: none;">
+        <div class="nav-item active" id="navBtnDashboard" onclick="switchActiveApplicationViewportView('screenDashboard', this)">
+            <span class="nav-icon">📊</span><span>Dashboard</span>
+        </div>
+        <div class="nav-item" onclick="switchActiveApplicationViewportView('screenRecords', this)">
+            <span class="nav-icon">📋</span><span>Records</span>
+        </div>
+        <div class="nav-item" onclick="switchActiveApplicationViewportView('screenAppointments', this)">
+            <span class="nav-icon">📅</span><span>Schedule</span>
+        </div>
+        <div class="nav-item" onclick="switchActiveApplicationViewportView('screenEmergency', this)">
+            <span class="nav-icon" style="color: var(--danger);">🚨</span><span>SOS Urgent</span>
+        </div>
+        <div class="nav-item" onclick="switchActiveApplicationViewportView('screenProfile', this)">
+            <span class="nav-icon">⚙️</span><span>Profile</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // System Architecture Engine State Containers Initialization
+    let runtimeAppUserModeState = "type1"; 
+    let activeAuthSubTabSelection = "login";
+    let isHighContrastLayoutActive = false;
+    let isLargeTextScaleEnabled = false;
+
+    let arrayCachedTelemetryLogs = [];
+    let arrayCachedAppointments = [];
+
+    // Realistic Mock Dataset Defaults Framework Seedings
+    const defaultMockTelemetryDataset = [
+        { glucose: 102, timestamp: "03:15 PM", status: "NORMAL", extra: "Baseline Check" },
+        { glucose: 64, timestamp: "11:20 AM", status: "LOW", extra: "Hypo Alert Event logged via Sensor" },
+        { glucose: 215, timestamp: "07:30 AM", status: "HIGH", extra: "Post-Breakfast Elevation spike logged" }
+    ];
+
+    const defaultMockAppointmentsDataset = [
+        { title: "Quarterly HbA1c Laboratory Blood Panel", date: "2026-06-25" },
+        { title: "Endocrinologist Follow-Up Review Consultation", date: "2026-07-10" }
+    ];
+
+    // Main App Lifecycle Entrance Hooks
+    window.onload = function() {
+        // Set dynamic current date limits on calendar elements
+        let nextWeekDateObj = new Date();
+        nextWeekDateObj.setDate(nextWeekDateObj.getDate() + 7);
+        document.getElementById('inputAppointmentDate').value = nextWeekDateObj.toISOString().split('T')[0];
+
+        // Hydrate Core Data Stores out of local secure client partition storage frameworks
+        if(localStorage.getItem("db_sugar_logs")) {
+            arrayCachedTelemetryLogs = JSON.parse(localStorage.getItem("db_sugar_logs"));
+        } else {
+            arrayCachedTelemetryLogs = defaultMockTelemetryDataset;
+            localStorage.setItem("db_sugar_logs", JSON.stringify(arrayCachedTelemetryLogs));
+        }
+
+        if(localStorage.getItem("db_sugar_appts")) {
+            arrayCachedAppointments = JSON.parse(localStorage.getItem("db_sugar_appts"));
+        } else {
+            arrayCachedAppointments = defaultMockAppointmentsDataset;
+            localStorage.setItem("db_sugar_appts", JSON.stringify(arrayCachedAppointments));
+        }
+
+        // Check if user session already persists in cache memory
+        if(localStorage.getItem("session_auth_active") === "true") {
+            runtimeAppUserModeState = localStorage.getItem("session_user_mode") || "type1";
+            synchronizeAppElementsToCurrentSessionState();
+            bypassLoginToMainDashboardView();
+        }
+
+        renderRecordsViewOutputDataGrid();
+        renderAppointmentsViewOutputDataGrid();
+    };
+
+    // Sub-Tab Switcher for Auth UI Registration vs Login Frame Views
+    function switchAuthSubMode(mode) {
+        activeAuthSubTabSelection = mode;
+        const btnLogin = document.getElementById('btnTabLogin');
+        const btnRegister = document.getElementById('btnTabRegister');
+        const formLogin = document.getElementById('formLoginContainer');
+        const formRegister = document.getElementById('formRegisterContainer');
+
+        if(mode === 'login') {
+            btnLogin.style.background = "white"; btnLogin.style.boxShadow = "0 2px 4px rgba(0,0,0,0.05)";
+            btnRegister.style.background = "transparent"; btnRegister.style.boxShadow = "none";
+            formLogin.style.display = "block"; formRegister.style.display = "none";
+        } else {
+            btnRegister.style.background = "white"; btnRegister.style.boxShadow = "0 2px 4px rgba(0,0,0,0.05)";
+            btnLogin.style.background = "transparent"; btnLogin.style.boxShadow = "none";
+            formLogin.style.display = "none"; formRegister.style.display = "block";
+        }
+    }
+
+    // Core Identity Hub Session Execution Manager Rules (FEATURE 1)
+    function executeAuthenticationAccess(actionType) {
+        if(actionType === 'login') {
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPassword').value;
+
+            if(!email || !pass) {
+                alert("Maling Input: Pakisulat ang email at password para makapasok.");
+                return;
+            }
+            // Simulating basic validation authorization check loop match patterns
+            triggerInAppNotificationToast("🔐 AUTHENTICATED", "Maligayang pagbabalik! Ligtas na binuksan ang iyong record pipeline.");
+        } else {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPassword').value;
+            
+            if(!name || !email || pass.length < 6) {
+                alert("Registration Error: Pakisulat ang pangalan, tamang email, at password na may hindi bababa sa 6 na letra o numero.");
+                return;
+            }
+            runtimeAppUserModeState = document.getElementById('regProfileType').value;
+            document.getElementById('profileFormName').value = name;
+            triggerInAppNotificationToast("✨ ACCOUNT CREATED", "Matagumpay na nairhistro ang iyong bagong account encryption profile.");
+        }
+
+        // Commit authentication state details securely across cache memory
+        localStorage.setItem("session_auth_active", "true");
+        localStorage.setItem("session_user_mode", runtimeAppUserModeState);
+        
+        synchronizeAppElementsToCurrentSessionState();
+        bypassLoginToMainDashboardView();
+    }
+
+    function bypassLoginToMainDashboardView() {
+        document.getElementById('screenAuth').classList.remove('active');
+        document.getElementById('screenDashboard').classList.add('active');
+        document.getElementById('appSystemNavigationMenuStrip').style.display = "flex";
+        
+        // Reset navigation element highlight triggers
+        const dashBtn = document.getElementById('navBtnDashboard');
+        switchActiveApplicationViewportView('screenDashboard', dashBtn);
+
+        // Start automated real-time checking sequence simulation loops background drops
+        initializeAutomatedBackgroundMonitoringLoopSimulationEngine();
+    }
+
+    function executeSystemSessionLogout() {
+        localStorage.setItem("session_auth_active", "false");
+        document.getElementById('appSystemNavigationMenuStrip').style.display = "none";
+        document.getElementById('screenProfile').classList.remove('active');
+        document.getElementById('screenAuth').classList.add('active');
+        switchAuthSubMode('login');
+        triggerInAppNotificationToast("🔒 SIGNED OUT", "Ligtas na isinara ang iyong session at profile metrics.");
+    }
+
+    // Synchronize App State views across profile components changes
+    function synchronizeAppElementsToCurrentSessionState() {
+        document.getElementById('profileFormType').value = runtimeAppUserModeState;
+        const emergencyLineNum = runtimeAppUserModeState === "type2" ? "+63 919 888 7766" : "+63 917 123 4567";
+        
+        document.getElementById('profileFormEmergencyContact').value = emergencyLineNum.replace(/\s/g, '');
+        document.getElementById('txtEmergencyDisplayPlaceholder').innerText = emergencyLineNum;
+    }
+
+    function synchronizeProfileSettingsContextUpdates() {
+        runtimeAppUserModeState = document.getElementById('profileFormType').value;
+        localStorage.setItem("session_user_mode", runtimeAppUserModeState);
+        synchronizeAppElementsToCurrentSessionState();
+        triggerInAppNotificationToast("⚙️ CONFIG UPDATED", "Binago ang profile rules ayon sa piniling diabetes protocol.");
+    }
+
+    function saveProfileMetadataModifications() {
+        synchronizeProfileSettingsContextUpdates();
+        triggerInAppNotificationToast("💾 SAVED PROFILES", "Matagumpay na na-update ang mga personal na detalye.");
+    }
+
+    // Core Tracking Processing Pipeline Calculations Engine (FEATURE 2 & 3)
+    function processGlobalGlucoseTelemetryEvent(val, isManualInputOverride) {
+        if(!val) return;
+        const numericalValueRaw = parseInt(val);
+        document.getElementById('txtDashboardGlucoseVal').innerText = numericalValueRaw;
+
+        const liveBanner = document.getElementById('dashboardLiveTelemetryBanner');
+        const conditionLabel = document.getElementById('lblDashboardConditionLabel');
+        const adviceTitle = document.getElementById('lblDashboardRecommendationTitle');
+        const adviceDesc = document.getElementById('txtDashboardRecommendationDesc');
+        const insightsCard = document.getElementById('cardDashboardRecommendationEngine');
+
+        let stringConditionToken = "NORMAL";
+        let timestampStringToken = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        let contextualInsightAppendedNote = "";
+
+        // Clinical Range Threshold Decision Loops
+        if(numericalValueRaw < 70) {
+            stringConditionToken = "LOW";
+            liveBanner.className = "dashboard-status-banner status-low";
+            conditionLabel.innerText = "Current Status: LOW (Hypoglycemia)";
+            insightsCard.style.borderColor = "var(--warning)";
+            adviceTitle.innerText = "⚠️ Automated Critical Low Warning";
+            
+            if(runtimeAppUserModeState === "type1") {
+                contextualInsightAppendedNote = "Mababa ang blood sugar ng bata! Agad siyang patakamin ng 15g ng mabilis matunaw na asukal (gaya ng juice o kendi). Re-check pagkalipas ng 15 minuto.";
+                triggerInAppNotificationToast("🚨 ANOMALY: CRITICAL LOW SUGAR", "Immediate guardian intervention protocol required.");
+            } else {
+                contextualInsightAppendedNote = "Mababa ang iyong blood sugar. Uminom ng juice o glucose tablets. Huwag magpuyat o magpatuloy sa mabibigat na gawain sa trabaho sa ngayon.";
+                triggerInAppNotificationToast("⚠️ HEALTH WARNING: LOW GLUCOSE", "Take immediate fast carbs intake.");
+            }
+        } else if(numericalValueRaw >= 70 && numericalValueRaw <= 180) {
+            stringConditionToken = "NORMAL";
+            liveBanner.className = "dashboard-status-banner status-normal";
+            conditionLabel.innerText = "Current Status: NORMAL Stable Target";
+            insightsCard.style.borderColor = "var(--success)";
+            adviceTitle.innerText = "✨ Optimal Metabolic Equilibrium";
+            contextualInsightAppendedNote = "Maganda at balanse ang mga nakuhang sukat ng asukal sa dugo. Panatilihin ang kasalukuyang lifestyle, tamang nutrisyon, at on-time na monitoring.";
+        } else {
+            stringConditionToken = "HIGH";
+            liveBanner.className = "dashboard-status-banner status-high";
+            conditionLabel.innerText = "Current Status: HIGH (Hyperglycemia)";
+            insightsCard.style.borderColor = "var(--danger)";
+            adviceTitle.innerText = "⚠️ Automated High Glucose Notice";
+
+            if(runtimeAppUserModeState === "type1") {
+                contextualInsightAppendedNote = "Mataas ang sukat ng bata. Suriin ang kanyang insulin pump connection o kalkulahin ang kaukulang correction dose (bolus). Painumin siya ng maraming tubig.";
+                triggerInAppNotificationToast("🚨 ANOMALY: METRIC ELEVATED HIGH", "Verify active child correction insulin dose vectors.");
+            } else {
+                contextualInsightAppendedNote = "Mataas ang iyong sugar level. Maaari itong lumala dahil sa matinding stress sa opisina, pagpipigil ng ihi, o kakulangan sa tulog. Uminom ng tubig at magpahinga muna.";
+                triggerInAppNotificationToast("⚠️ HEALTH WARNING: HIGH GLUCOSE", "Elevated sugar pattern recognized by engine loops.");
+            }
+        }
+
+        adviceDesc.innerHTML = `<strong>Context Tracker:</strong> ${contextualInsightAppendedNote}`;
+
+        // Insert directly to core persistent local structural tracking database array index
+        arrayCachedTelemetryLogs.unshift({
+            glucose: numericalValueRaw,
+            timestamp: timestampStringToken,
+            status: stringConditionToken,
+            extra: isManualInputOverride ? "Form Entry Submission Loop" : "Automated Background Sync Event"
+        });
+
+        // Slice arrays optimization
+        if(arrayCachedTelemetryLogs.length > 25) arrayCachedTelemetryLogs.pop();
+        localStorage.setItem("db_sugar_logs", JSON.stringify(arrayCachedTelemetryLogs));
+        
+        renderRecordsViewOutputDataGrid();
+        document.getElementById('inputTelemetrySimulatorField').value = '';
+    }
+
+    // Comprehensive Event Intake Form Action (FEATURE 3 Expansion)
+    function executeComprehensiveManualFormSubmission() {
+        const glucVal = document.getElementById('logFormGlucose').value;
+        const carbsVal = document.getElementById('logFormCarbs').value || "0";
+        const medsVal = document.getElementById('logFormMeds').value || "None Logged";
+
+        if(!glucVal) {
+            alert("Error: Kailangan punan ang Blood Glucose reading para mai-commit ang transaction log.");
+            return;
+        }
+
+        processGlobalGlucoseTelemetryEvent(glucVal, true);
+
+        // Update the last inserted index item inside log with contextual meta fields packaging
+        arrayCachedTelemetryLogs[0].extra = `Carbs: ${carbsVal}g | Meds/Insulin: ${medsVal}`;
+        localStorage.setItem("db_sugar_logs", JSON.stringify(arrayCachedTelemetryLogs));
+        
+        renderRecordsViewOutputDataGrid();
+
+        // Flush form values safely
+        document.getElementById('logFormGlucose').value = "";
+        document.getElementById('logFormCarbs').value = "";
+        document.getElementById('logFormMeds').value = "";
+
+        alert("Success: Kumpletong detalye ng asukal, kinain na carbs, at gamot ay ligtas na na-save sa Records tab!");
+    }
+
+    function renderRecordsViewOutputDataGrid() {
+        const container = document.getElementById('containerTelemetryRecordsOutputArea');
+        if(arrayCachedTelemetryLogs.length === 0) {
+            container.innerHTML = `<p style="text-align: center; color: var(--gray); font-size:12px; padding:15px;">Walang nakitang telemetry database entries.</p>`;
+            return;
+        }
+
+        let htmlAccumulator = "";
+        arrayCachedTelemetryLogs.forEach(item => {
+            let badgeStyleClass = "status-normal";
+            if(item.status === "LOW") badgeStyleClass = "status-low";
+            if(item.status === "HIGH") badgeStyleClass = "status-high";
+
+            htmlAccumulator += `
+                <div class="history-item">
+                    <div style="flex:1; padding-right:10px;">
+                        <strong style="font-size:1.15rem; color:var(--dark);">${item.glucose} <span style="font-size:11px; color:var(--gray); font-weight:normal;">mg/dL</span></strong>
+                        <div style="font-size:11px; color:#4b5563; font-weight:500; margin-top:2px;">${item.extra}</div>
+                        <div style="font-size:10px; color:var(--gray); margin-top:1px;">🕒 Synchronized: ${item.timestamp}</div>
+                    </div>
+                    <span class="badge ${badgeStyleClass}">${item.status}</span>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlAccumulator;
+    }
+
+    // Appointment Core Scheduling Operations Modules Framework (FEATURE 4 & 5)
+    function executeSaveNewCalendarAppointment() {
+        const titleText = document.getElementById('inputAppointmentTitle').value;
+        const targetDate = document.getElementById('inputAppointmentDate').value;
+
+        if(!titleText || !targetDate) {
+            alert("Maling Input: Lagyan ng tamang detalye at petsa ang iskedyul.");
+            return;
+        }
+
+        arrayCachedAppointments.push({ title: titleText, date: targetDate });
+        localStorage.setItem("db_sugar_appts", JSON.stringify(arrayCachedAppointments));
+        
+        renderAppointmentsViewOutputDataGrid();
+        triggerInAppNotificationToast("📅 PLANNER ON-TIME READY", "Matagumpay na naidagdag ang iyong bagong medical diagnostic reminder event.");
+        document.getElementById('inputAppointmentTitle').value = "";
+    }
+
+    function executeCancelCalendarAppointmentRoute(index) {
+        arrayCachedAppointments.splice(index, 1);
+        localStorage.setItem("db_sugar_appts", JSON.stringify(arrayCachedAppointments));
+        renderAppointmentsViewOutputDataGrid();
+        triggerInAppNotificationToast("🗑️ SCHEDULE REMOVED", "Inalis ang nakaraang appointment tracker index slot.");
+    }
+
+    function renderAppointmentsViewOutputDataGrid() {
+        const container = document.getElementById('containerAppointmentsListViewport');
+        if(arrayCachedAppointments.length === 0) {
+            container.innerHTML = `<p style="text-align: center; color: var(--gray); font-size:11.5px; padding:15px;">Walang naka-iskedyul na appointment sa kasalukuyan.</p>`;
+            return;
+        }
+
+        let htmlAccumulator = "";
+        arrayCachedAppointments.forEach((item, index) => {
+            htmlAccumulator += `
+                <div class="card" style="border-left: 4px solid var(--primary-light); padding:11px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <div style="flex:1; padding-right:8px;">
+                            <strong style="font-size:13px; display:block; color:var(--dark);">${item.title}</strong>
+                            <span style="font-size:11.5px; color:#4b5563; font-weight:500;">📅 Alerto sa Petsa: ${item.date}</span>
+                        </div>
+                        <span style="cursor:pointer; color:var(--danger); font-size:11px; padding:2px;" onclick="executeCancelCalendarAppointmentRoute(${index})" title="Cancel Entry">❌ Inisin</span>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlAccumulator;
+    }
+
+    // Emergency Response Engine Execution (FEATURE 6)
+    function executeEmergencyOneTapSOSBroadcastOperation() {
+        const destinationLinePhone = document.getElementById('profileFormEmergencyContact').value;
+        const liveCurrentGlucoseValueNode = document.getElementById('txtDashboardGlucoseVal').innerText;
+        
+        alert(`🚨 [CRITICAL BROADCAST OVERRIDE EMERGENCY SUCCESS]
+
+Ang SugarTrack automated core system ay agarang nagpadala ng SOS payload text sa iyong primary contact number [${destinationLinePhone}].
+
+Payload SMS String Details Sent:
+"DIABETIC EMERGENCY ALERT CODE RED: Nangangailangan ng mabilis na saklolo. Kasalukuyang sukat ng asukal: ${liveCurrentGlucoseValueNode} mg/dL. GPS Coordinates: 14.1852° N, 121.2314° E (Laguna, PH Local Loop Hub)"`);
+    }
+
+    // Advanced Progressive Single Page Application Tab Router Switcher Logic
+    function switchActiveApplicationViewportView(targetViewScreenId, elementClicked) {
+        // Enforce basic structural hide loops across all core panes
+        document.querySelectorAll('.screen').forEach(elScreen => elScreen.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(elNavItem => elNavItem.classList.remove('active'));
+
+        // Assign active class parameters targets to viewport blocks elements
+        document.getElementById(targetViewScreenId).classList.add('active');
+        elementClicked.classList.add('active');
+    }
+
+    // In-App Notification Toast UI Trigger Component Engine (FEATURE 4 Integration)
+    function triggerInAppNotificationToast(title, message) {
+        const elToastContainer = document.getElementById('systemToast');
+        document.getElementById('toastTitle').innerText = `⏰ ${title}`;
+        document.getElementById('toastMessage').innerText = message;
+
+        elToastContainer.classList.add('show');
+        setTimeout(() => {
+            elToastContainer.classList.remove('show');
+        }, 5000); // Dynamic notification banner self-flushes after 5 seconds lifecycle expiration
+    }
+
+    // Automated Core Background Synchronization Framework Loop Simulation Engine Setup
+    function initializeAutomatedBackgroundMonitoringLoopSimulationEngine() {
+        // Enforce absolute singleton control boundaries to block memory leakage patterns
+        if(window.sysAutomatedTrackingIntervalThreadRef) {
+            clearInterval(window.sysAutomatedTrackingIntervalThreadRef);
+        }
+
+        // Simulates real-time automated continuous sync event signals from continuous sensor loops every 12 seconds
+        window.sysAutomatedTrackingIntervalThreadRef = setInterval(() => {
+            if(localStorage.getItem("session_auth_active") !== "true") return; // Block running loops if user logs out session
+
+            let currentTelemetryBaselineReading = parseInt(document.getElementById('txtDashboardGlucoseVal').innerText);
+            
+            // Mathematical algorithm variance swing framework calculations logic
+            let mathematicalFluctuationDelta = Math.floor(Math.random() * 25) - 12; // Swing ranges from -12 to +12
+            let newlyCalculatedStabilizedValue = Math.max(55, Math.min(285, currentTelemetryBaselineReading + mathematicalFluctuationDelta));
+
+            // Automatically pass value to processing evaluator
+            processGlobalGlucoseTelemetryEvent(newlyCalculatedStabilizedValue, false);
+        }, 12000);
+    }
+
+    // Accessibility Engineering Interventions Mechanics Layout Systems Control Core (FEATURE 8)
+    function toggleAppTextScale() {
+        const targetBodyNode = document.getElementById('appBodyContainer');
+        isLargeTextScaleEnabled = !isLargeTextScaleEnabled;
+        
+        if(isLargeTextScaleEnabled) {
+            targetBodyNode.classList.add('large-text-enabled');
+            triggerInAppNotificationToast("ACCESSIBILITY CHANGE", "Font size increased dynamically for easier reading.");
+        } else {
+            targetBodyNode.classList.remove('large-text-enabled');
+        }
+    }
+
+    function toggleAppContrastMode() {
+        const targetFrameNode = document.getElementById('appFrame');
+        isHighContrastLayoutActive = !isHighContrastLayoutActive;
+
+        if(isHighContrastLayoutActive) {
+            targetFrameNode.classList.add('high-contrast-mode');
+            triggerInAppNotificationToast("THEME CONTEXT UPDATED", "High Contrast visibility mode deployed safely.");
+        } else {
+            targetFrameNode.classList.remove('high-contrast-mode');
+        }
+    }
+</script>
+
+</body>
+</html>
